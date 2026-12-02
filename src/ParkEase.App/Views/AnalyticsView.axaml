@@ -1,0 +1,46 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ParkEase.App.ViewModels"
+             x:Class="ParkEase.App.Views.AnalyticsView"
+             x:DataType="vm:AnalyticsViewModel">
+    <ScrollViewer Margin="20">
+        <StackPanel Spacing="20">
+            <TextBlock Text="Analytics, Metrics &amp; Export Center" FontSize="20" FontWeight="Bold" Foreground="White"/>
+
+            <Border Background="#11181D" CornerRadius="12" Padding="20" BorderBrush="#263139" BorderThickness="1">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="CSV Data Exports (Auditing &amp; Spreadsheets)" FontWeight="Bold" Foreground="#A9C8F4" FontSize="14"/>
+                    <TextBlock Text="Export complete historical payment transactions or studio sessions into CSV format for external analysis." Foreground="#A0ABA5" FontSize="12"/>
+
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <Button Command="{Binding ExportTransactionsCsvCommand}" Content="📄 Export Transactions CSV" Background="#D4F36A" Foreground="#11170D" FontWeight="Bold" Padding="14,10" CornerRadius="6" Cursor="Hand"/>
+                        <Button Command="{Binding ExportSessionsCsvCommand}" Content="📑 Export Studio Sessions CSV" Background="#D4F36A" Foreground="#11170D" FontWeight="Bold" Padding="14,10" CornerRadius="6" Cursor="Hand"/>
+                    </StackPanel>
+
+                    <Border IsVisible="{Binding ExportMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Background="#0A0F12" CornerRadius="6" Padding="12">
+                        <TextBlock Text="{Binding ExportMessage}" Foreground="#D4F36A" FontSize="12" TextWrapping="Wrap"/>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <Border Background="#11181D" CornerRadius="12" Padding="20" BorderBrush="#263139" BorderThickness="1">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Summary Indicators" FontWeight="Bold" Foreground="#77847D" FontSize="13"/>
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto">
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Overall System Capacity:" Foreground="#A0ABA5" FontSize="12"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding Metrics.TotalCapacity, StringFormat='{}{0} rooms'}" Foreground="White" FontWeight="Bold"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Operational Rate:" Foreground="#A0ABA5" FontSize="12" Margin="0,8,0,0"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Metrics.RoomUtilizationPercentage, StringFormat='{}{0}%'}" Foreground="#A9C8F4" FontWeight="Bold" Margin="0,8,0,0"/>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Most Utilized Room:" Foreground="#A0ABA5" FontSize="12" Margin="0,8,0,0"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding Metrics.MostUsedRoom}" Foreground="White" FontWeight="Bold" Margin="0,8,0,0"/>
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Peak Usage Period:" Foreground="#A0ABA5" FontSize="12" Margin="0,8,0,0"/>
+                        <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding Metrics.PeakHourDescription}" Foreground="#D4F36A" FontWeight="Bold" Margin="0,8,0,0"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,143 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ParkEase.App.ViewModels"
+             x:Class="ParkEase.App.Views.AdminManagementView"
+             x:DataType="vm:AdminManagementViewModel">
+    <TabControl Margin="20" Background="Transparent">
+        <!-- Tab 1: User Management -->
+        <TabItem Header="👥 User Accounts">
+            <Grid RowDefinitions="Auto,*" Margin="0,16,0,0">
+                <!-- Add User Form -->
+                <Border Grid.Row="0" Background="#11181D" CornerRadius="10" Padding="16" Margin="0,0,0,16" BorderBrush="#263139" BorderThickness="1">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="Create New Staff Account" FontWeight="Bold" Foreground="White" FontSize="14"/>
+                        <Grid ColumnDefinitions="*,*,*,*,Auto" Margin="0,4">
+                            <TextBox Grid.Column="0" Text="{Binding NewUsername}" PlaceholderText="Username" Background="#151D21" Foreground="White" CornerRadius="6" Padding="8" Margin="0,0,6,0"/>
+                            <TextBox Grid.Column="1" Text="{Binding NewDisplayName}" PlaceholderText="Full Name" Background="#151D21" Foreground="White" CornerRadius="6" Padding="8" Margin="0,0,6,0"/>
+                            <TextBox Grid.Column="2" Text="{Binding NewPassword}" PasswordChar="●" PlaceholderText="Password" Background="#151D21" Foreground="White" CornerRadius="6" Padding="8" Margin="0,0,6,0"/>
+                            <ComboBox Grid.Column="3" ItemsSource="{Binding AvailableUserRoles}" SelectedItem="{Binding NewRole}" Background="#151D21" Foreground="White" CornerRadius="6" HorizontalAlignment="Stretch" Margin="0,0,6,0"/>
+                            <Button Grid.Column="4" Command="{Binding CreateUserCommand}" Content="Add Account" Background="#D4F36A" Foreground="#11170D" FontWeight="Bold" Padding="12,8" CornerRadius="6"/>
+                        </Grid>
+                        <TextBlock Text="{Binding StatusMessage}" Foreground="#D4F36A" FontSize="12" IsVisible="{Binding StatusMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Users List -->
+                <Border Grid.Row="1" Background="#11181D" CornerRadius="10" Padding="16" BorderBrush="#263139" BorderThickness="1">
+                    <ListBox ItemsSource="{Binding Users}" Background="Transparent">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#151D21" CornerRadius="6" Padding="10" Margin="0,2">
+                                    <Grid ColumnDefinitions="*,*,*,*,Auto">
+                                        <TextBlock Grid.Column="0" Text="{Binding Username}" Foreground="#A9C8F4" FontWeight="Bold" FontSize="13" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding DisplayName}" Foreground="White" FontSize="12" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="2" Text="{Binding Role}" Foreground="#CBD4CE" FontSize="12" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="3" Text="{Binding IsActive, StringFormat='Active: {0}'}" Foreground="#D4F36A" FontSize="12" VerticalAlignment="Center"/>
+                                        <Button Grid.Column="4" Command="{Binding $parent[UserControl].((vm:AdminManagementViewModel)DataContext).ToggleUserStatusCommand}" CommandParameter="{Binding}" Content="Toggle Active" Background="#202A30" Foreground="White" FontSize="11" Padding="8,4" CornerRadius="4"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Border>
+            </Grid>
+        </TabItem>
+
+        <!-- Tab 2: Room Management -->
+        <TabItem Header="🎙️ Studio Rooms">
+            <Grid RowDefinitions="Auto,*" Margin="0,16,0,0">
+                <Border Grid.Row="0" Background="#11181D" CornerRadius="10" Padding="16" Margin="0,0,0,16" BorderBrush="#263139" BorderThickness="1">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="Add New Studio Room" FontWeight="Bold" Foreground="White" FontSize="14"/>
+                        <Grid ColumnDefinitions="*,*,*,Auto" Margin="0,4">
+                            <TextBox Grid.Column="0" Text="{Binding NewRoomCode}" PlaceholderText="Room Code (e.g. D-01)" Background="#151D21" Foreground="White" CornerRadius="6" Padding="8" Margin="0,0,6,0"/>
+                            <TextBox Grid.Column="1" Text="{Binding NewZoneName}" PlaceholderText="Studio Wing" Background="#151D21" Foreground="White" CornerRadius="6" Padding="8" Margin="0,0,6,0"/>
+                            <ComboBox Grid.Column="2" ItemsSource="{Binding AvailableStudioTypes}" SelectedItem="{Binding NewStudioType}" Background="#151D21" Foreground="White" CornerRadius="6" HorizontalAlignment="Stretch" Margin="0,0,6,0"/>
+                            <Button Grid.Column="3" Command="{Binding CreateRoomCommand}" Content="Add Room" Background="#D4F36A" Foreground="#11170D" FontWeight="Bold" Padding="12,8" CornerRadius="6"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Rooms List -->
+                <Border Grid.Row="1" Background="#11181D" CornerRadius="10" Padding="16" BorderBrush="#263139" BorderThickness="1">
+                    <ListBox ItemsSource="{Binding Rooms}" Background="Transparent">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#151D21" CornerRadius="6" Padding="10" Margin="0,2">
+                                    <Grid ColumnDefinitions="*,2*,*,*,Auto">
+                                        <TextBlock Grid.Column="0" Text="{Binding RoomCode}" Foreground="#A9C8F4" FontWeight="Bold" FontSize="13" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding ZoneName}" Foreground="White" FontSize="12" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="2" Text="{Binding StudioType}" Foreground="#CBD4CE" FontSize="12" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="3" Text="{Binding OperationalStatus}" Foreground="White" FontWeight="SemiBold" FontSize="12" VerticalAlignment="Center"/>
+                                        <Button Grid.Column="4" Command="{Binding $parent[UserControl].((vm:AdminManagementViewModel)DataContext).ToggleRoomMaintenanceCommand}" CommandParameter="{Binding}" Content="Toggle Maintenance" Background="#202A30" Foreground="White" FontSize="11" Padding="8,4" CornerRadius="4"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Border>
+            </Grid>
+        </TabItem>
+
+        <!-- Tab 3: Studio Rates -->
+        <TabItem Header="🏷️ Tariff &amp; Rates">
+            <Border Background="#11181D" CornerRadius="10" Padding="16" Margin="0,16,0,0" BorderBrush="#263139" BorderThickness="1">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Publish a new rate schedule" FontWeight="Bold" Foreground="White" FontSize="14"/>
+                    <TextBlock Text="New prices apply to sessions started after publication. Previous schedules remain in the audit trail." Foreground="#A0ABA5" FontSize="11" TextWrapping="Wrap"/>
+                    <Grid ColumnDefinitions="1.2*,*,*,*,*,Auto" Margin="0,2,0,6">
+                        <ComboBox Grid.Column="0" ItemsSource="{Binding AvailableStudioTypes}" SelectedItem="{Binding NewRateStudioType}" Background="#151D21" Foreground="White" CornerRadius="6" Margin="0,0,5,0"/>
+                        <TextBox Grid.Column="1" Text="{Binding NewFirstHourRate}" PlaceholderText="First hour ₹" Background="#151D21" Foreground="White" CornerRadius="6" Padding="8" Margin="3,0"/>
+                        <TextBox Grid.Column="2" Text="{Binding NewAdditionalHourRate}" PlaceholderText="Each extra hour ₹" Background="#151D21" Foreground="White" CornerRadius="6" Padding="8" Margin="3,0"/>
+                        <TextBox Grid.Column="3" Text="{Binding NewGraceMinutes}" PlaceholderText="Grace mins" Background="#151D21" Foreground="White" CornerRadius="6" Padding="8" Margin="3,0"/>
+                        <TextBox Grid.Column="4" Text="{Binding NewDailyMaximum}" PlaceholderText="Daily cap ₹" Background="#151D21" Foreground="White" CornerRadius="6" Padding="8" Margin="3,0"/>
+                        <Button Grid.Column="5" Command="{Binding CreateRateScheduleCommand}" Content="Publish" Background="#D4F36A" Foreground="#11170D" FontWeight="Bold" Padding="12,8" CornerRadius="6" Margin="5,0,0,0"/>
+                    </Grid>
+                    <TextBlock Text="{Binding StatusMessage}" Foreground="#D4F36A" FontSize="11" IsVisible="{Binding StatusMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                    <TextBlock Text="Rate history" FontWeight="Bold" Foreground="#AAB5AF" FontSize="12" Margin="0,2,0,0"/>
+                    <ListBox ItemsSource="{Binding Rates}" Background="Transparent">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#151D21" CornerRadius="6" Padding="12" Margin="0,4">
+                                    <Grid ColumnDefinitions="*,*,*,*,*,*">
+                                        <TextBlock Grid.Column="0" Text="{Binding StudioType}" Foreground="#A9C8F4" FontWeight="Bold" FontSize="14" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding FirstHourRate, StringFormat='1st Hour: ₹{0:F2}'}" Foreground="White" FontSize="12" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="2" Text="{Binding AdditionalHourRate, StringFormat='Addl Hour: ₹{0:F2}'}" Foreground="White" FontSize="12" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="3" Text="{Binding GraceMinutes, StringFormat='Grace: {0} mins'}" Foreground="#F2B66D" FontSize="12" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="4" Text="{Binding DailyMaximum, StringFormat='Daily Cap: ₹{0:F2}', FallbackValue='No Cap'}" Foreground="#D4F36A" FontWeight="Bold" FontSize="12" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="5" Text="{Binding IsActive, StringFormat='Active now: {0}'}" Foreground="#F2B66D" FontSize="10" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
+            </Border>
+        </TabItem>
+
+        <!-- Tab 4: Audit Logs -->
+        <TabItem Header="📜 Audit Logs">
+            <Border Background="#11181D" CornerRadius="10" Padding="16" Margin="0,16,0,0" BorderBrush="#263139" BorderThickness="1">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="Chronological System Audit Trail (Append-Only)" FontWeight="Bold" Foreground="#77847D" FontSize="12" Margin="0,0,0,8"/>
+                    <ListBox ItemsSource="{Binding AuditLogs}" Background="Transparent">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#151D21" CornerRadius="6" Padding="10" Margin="0,2">
+                                    <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+                                        <TextBlock Grid.Column="0" Text="{Binding OccurredAt, StringFormat='{}{0:HH:mm:ss}'}" Foreground="#A0ABA5" FontSize="11" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                        <Border Grid.Column="1" Background="#263139" CornerRadius="4" Padding="6,2" Margin="0,0,12,0" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Action}" Foreground="#A9C8F4" FontSize="11" FontWeight="Bold"/>
+                                        </Border>
+                                        <TextBlock Grid.Column="2" Text="{Binding Summary}" Foreground="White" FontSize="12" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                                        <TextBlock Grid.Column="3" Text="{Binding EntityType}" Foreground="#77847D" FontSize="11" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+        </TabItem>
+    </TabControl>
+</UserControl>

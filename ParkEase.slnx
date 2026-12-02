@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ParkEase.App/ParkEase.App.csproj" />
+    <Project Path="src/ParkEase.Core/ParkEase.Core.csproj" />
+    <Project Path="src/ParkEase.Data/ParkEase.Data.csproj" />
+    <Project Path="src/ParkEase.Services/ParkEase.Services.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ParkEase.Tests/ParkEase.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,81 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ParkEase.App.ViewModels"
+             x:Class="ParkEase.App.Views.TransactionsView"
+             x:DataType="vm:TransactionsViewModel">
+    <Grid RowDefinitions="Auto,*" Margin="20">
+        <!-- Search and Action Bar -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" Margin="0,0,0,16">
+            <TextBox Grid.Column="0" Text="{Binding SearchQuery}" Watermark="Search by transaction code or creator/team..." Background="#11181D" Foreground="White" CornerRadius="6" Padding="10" Margin="0,0,8,0"/>
+            <Button Grid.Column="1" Command="{Binding LoadTransactionsCommand}" Content="🔍 Search" Background="#D4F36A" Foreground="#11170D" FontWeight="Bold" Padding="14,10" CornerRadius="6" Margin="0,0,8,0"/>
+            <Button Grid.Column="2" Command="{Binding LoadTransactionsCommand}" Content="🔄 Refresh" Background="#151D21" Foreground="#A0ABA5" Padding="14,10" CornerRadius="6"/>
+        </Grid>
+
+        <!-- Transactions Data Grid / List -->
+        <Border Grid.Row="1" Background="#11181D" CornerRadius="12" Padding="16" BorderBrush="#263139" BorderThickness="1">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top" ColumnDefinitions="2*,1.5*,*,*,*,Auto" Margin="8,0,8,8">
+                    <TextBlock Grid.Column="0" Text="TRANSACTION CODE" Foreground="#77847D" FontWeight="Bold" FontSize="11"/>
+                    <TextBlock Grid.Column="1" Text="CREATOR / TEAM" Foreground="#77847D" FontWeight="Bold" FontSize="11"/>
+                    <TextBlock Grid.Column="2" Text="METHOD" Foreground="#77847D" FontWeight="Bold" FontSize="11"/>
+                    <TextBlock Grid.Column="3" Text="AMOUNT" Foreground="#77847D" FontWeight="Bold" FontSize="11"/>
+                    <TextBlock Grid.Column="4" Text="DATE / TIME" Foreground="#77847D" FontWeight="Bold" FontSize="11"/>
+                    <TextBlock Grid.Column="5" Text="ACTION" Foreground="#77847D" FontWeight="Bold" FontSize="11"/>
+                </Grid>
+                <ListBox ItemsSource="{Binding Transactions}" Background="Transparent">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="#151D21" CornerRadius="6" Padding="10" Margin="0,2">
+                                <Grid ColumnDefinitions="2*,1.5*,*,*,*,Auto">
+                                    <TextBlock Grid.Column="0" Text="{Binding TransactionCode}" Foreground="#A9C8F4" FontWeight="SemiBold" FontSize="12" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding Session.StudioClient.ClientName, FallbackValue='N/A'}" Foreground="White" FontWeight="Bold" FontSize="12" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="2" Text="{Binding PaymentMethod}" Foreground="#CBD4CE" FontSize="12" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="3" Text="{Binding Amount, StringFormat='₹{0:F2}'}" Foreground="#D4F36A" FontWeight="Bold" FontSize="13" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="4" Text="{Binding PaidAt, StringFormat='{}{0:yyyy-MM-dd HH:mm}'}" Foreground="#A0ABA5" FontSize="12" VerticalAlignment="Center"/>
+                                    <Button Grid.Column="5" Command="{Binding $parent[UserControl].((vm:TransactionsViewModel)DataContext).ViewReceiptCommand}" CommandParameter="{Binding}" Content="Receipt" Background="#263139" Foreground="White" FontSize="11" Padding="8,4" CornerRadius="4" Cursor="Hand"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+
+        <!-- Receipt Modal -->
+        <Border Grid.Row="0" Grid.RowSpan="2" Background="#99000000" IsVisible="{Binding IsReceiptOpen}" ZIndex="50">
+            <Border HorizontalAlignment="Center" VerticalAlignment="Center" Width="420" Background="#FFFFFF" CornerRadius="12" Padding="24">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="STUDIOFLOW SESSION RECEIPT" FontWeight="Bold" Foreground="#000000" FontSize="16" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding SelectedReceipt.FacilityName}" Foreground="#4B5563" FontSize="11" HorizontalAlignment="Center"/>
+                    <Separator Background="#E5E7EB" Height="1" Margin="0,6"/>
+
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Txn Code:" Foreground="#6B7280" FontSize="12"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding SelectedReceipt.TransactionCode}" Foreground="#000000" FontWeight="Bold" FontSize="11"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Creator / Team:" Foreground="#6B7280" FontSize="12"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SelectedReceipt.ClientName}" Foreground="#000000" FontWeight="Bold"/>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Room Code:" Foreground="#6B7280" FontSize="12"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding SelectedReceipt.RoomCode}" Foreground="#000000"/>
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Date / Time:" Foreground="#6B7280" FontSize="12"/>
+                        <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding SelectedReceipt.PaidAt, StringFormat='{}{0:yyyy-MM-dd HH:mm}'}" Foreground="#000000"/>
+
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Method:" Foreground="#6B7280" FontSize="12"/>
+                        <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding SelectedReceipt.PaymentMethod}" Foreground="#000000"/>
+
+                        <TextBlock Grid.Row="5" Grid.Column="0" Text="Operator:" Foreground="#6B7280" FontSize="12"/>
+                        <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding SelectedReceipt.OperatorName}" Foreground="#000000"/>
+
+                        <TextBlock Grid.Row="6" Grid.Column="0" Text="Amount Paid:" Foreground="#059669" FontWeight="Bold" FontSize="14" Margin="0,6,0,0"/>
+                        <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding SelectedReceipt.Amount, StringFormat='₹{0:F2}'}" Foreground="#059669" FontWeight="Bold" FontSize="16" Margin="0,6,0,0"/>
+                    </Grid>
+
+                    <Separator Background="#E5E7EB" Height="1" Margin="0,6"/>
+                    <Button Command="{Binding CloseReceiptCommand}" Content="Close" Background="#11181D" Foreground="White" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="0,10,0,0" Padding="10" CornerRadius="6"/>
+                </StackPanel>
+            </Border>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,109 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ParkEase.App.ViewModels"
+             x:Class="ParkEase.App.Views.LoginView"
+             x:DataType="vm:LoginViewModel">
+    <Grid Background="#090D11" ColumnDefinitions="1.25*,500">
+        <Border Grid.Column="0" Background="#0D1417" ClipToBounds="True">
+            <Grid RowDefinitions="Auto,*,Auto">
+                <Ellipse Width="500" Height="500" Fill="#14221A" Opacity="0.52" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-190,-170,0"/>
+                <Ellipse Width="330" Height="330" Fill="#15252A" Opacity="0.45" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="-130,0,0,-100"/>
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="54,40,0,0" Spacing="12">
+                    <Border Width="40" Height="40" CornerRadius="13" Background="#D4F36A">
+                        <TextBlock Text="S" Foreground="#10150D" FontSize="24" FontWeight="Black" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center" Spacing="1">
+                        <TextBlock Text="StudioFlow" FontSize="18" FontWeight="Bold" Foreground="#F1F4EE"/>
+                        <TextBlock Text="CREATOR STUDIOS" FontSize="9" Foreground="#76827D"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" VerticalAlignment="Center" Margin="58,10,48,20" Spacing="0">
+                    <Border Background="#1A251B" BorderBrush="#35442C" BorderThickness="1" CornerRadius="20" Padding="11,6" HorizontalAlignment="Left" Margin="0,0,0,23">
+                        <StackPanel Orientation="Horizontal" Spacing="7">
+                            <Border Width="6" Height="6" CornerRadius="3" Background="#D4F36A" VerticalAlignment="Center"/>
+                            <TextBlock Text="A PLACE TO MAKE IT" Foreground="#D4F36A" FontSize="9" FontWeight="Bold"/>
+                        </StackPanel>
+                    </Border>
+                    <TextBlock Text="Give your next idea&#x0a;room to sound." FontSize="48" LineHeight="55" FontWeight="Bold" Foreground="#F1F4EE" TextWrapping="Wrap"/>
+                    <TextBlock Text="A considered space for voices, instruments and visuals. Keep every session moving, from the first mic check to the final receipt." FontSize="14" LineHeight="22" Foreground="#9AA6A0" MaxWidth="510" TextWrapping="Wrap" Margin="0,19,0,29"/>
+
+                    <Grid ColumnDefinitions="*,*,*" Margin="0,0,0,26">
+                        <Border Grid.Column="0" Background="#121B1E" BorderBrush="#263438" BorderThickness="1" CornerRadius="10" Padding="14" Margin="0,0,7,0">
+                            <StackPanel Spacing="11">
+                                <TextBlock Text="01  /  VOICE" Foreground="#7D8B86" FontSize="9" FontWeight="Bold"/>
+                                <TextBlock Text="Podcast&#x0a;booths" Foreground="#E9EEE8" FontSize="16" FontWeight="SemiBold"/>
+                                <TextBlock Text="🎙" Foreground="#D4F36A" FontSize="19"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="1" Background="#121B1E" BorderBrush="#263438" BorderThickness="1" CornerRadius="10" Padding="14" Margin="4,0">
+                            <StackPanel Spacing="11">
+                                <TextBlock Text="02  /  SOUND" Foreground="#7D8B86" FontSize="9" FontWeight="Bold"/>
+                                <TextBlock Text="Audio&#x0a;suites" Foreground="#E9EEE8" FontSize="16" FontWeight="SemiBold"/>
+                                <TextBlock Text="♫" Foreground="#A9C8F4" FontSize="19"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="2" Background="#121B1E" BorderBrush="#263438" BorderThickness="1" CornerRadius="10" Padding="14" Margin="7,0,0,0">
+                            <StackPanel Spacing="11">
+                                <TextBlock Text="03  /  PICTURE" Foreground="#7D8B86" FontSize="9" FontWeight="Bold"/>
+                                <TextBlock Text="Video&#x0a;stages" Foreground="#E9EEE8" FontSize="16" FontWeight="SemiBold"/>
+                                <TextBlock Text="▣" Foreground="#E5A990" FontSize="19"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <Border Background="#11191C" BorderBrush="#273237" BorderThickness="1" CornerRadius="10" Padding="15">
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <Border Width="34" Height="34" CornerRadius="10" Background="#1C2A23" VerticalAlignment="Center">
+                                <TextBlock Text="↗" Foreground="#D4F36A" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" Spacing="2">
+                                <TextBlock Text="One studio. Every moving part." Foreground="#E1E8E0" FontSize="11" FontWeight="SemiBold"/>
+                                <TextBlock Text="Rooms  ·  Sessions  ·  Payments  ·  Insights" Foreground="#82908A" FontSize="10"/>
+                            </StackPanel>
+                            <TextBlock Grid.Column="2" Text="STF / 01" Foreground="#66736D" FontSize="9" VerticalAlignment="Center"/>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+                <TextBlock Grid.Row="2" Text="NORTHSTAR CREATIVE HUB     ·     BUILT FOR THE WORK BEHIND THE WORK" Foreground="#59655F" FontSize="9" Margin="58,0,0,30"/>
+            </Grid>
+        </Border>
+
+        <Border Grid.Column="1" Background="#0A0F12" BorderBrush="#202A30" BorderThickness="1,0,0,0" Padding="52,36">
+            <Grid RowDefinitions="Auto,*,Auto">
+                <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="7">
+                    <Border Width="6" Height="6" CornerRadius="3" Background="#D4F36A" VerticalAlignment="Center"/>
+                    <TextBlock Text="DEMO WORKSPACE" Foreground="#A6B0AA" FontSize="9" FontWeight="Bold"/>
+                </StackPanel>
+                <Border Grid.Row="1" Width="360" VerticalAlignment="Center" HorizontalAlignment="Center" Background="#11181D" BorderBrush="#293238" BorderThickness="1" CornerRadius="15" Padding="27">
+                    <StackPanel Spacing="0">
+                        <TextBlock Text="Welcome back" FontSize="27" FontWeight="Bold" Foreground="#F1F4EE"/>
+                        <TextBlock Text="Sign in to your studio workspace." FontSize="12" Foreground="#8D9993" Margin="0,7,0,24"/>
+
+                        <Border IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Background="#291A18" BorderBrush="#643A31" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,0,0,14">
+                            <TextBlock Text="{Binding ErrorMessage}" Foreground="#F5B09B" TextWrapping="Wrap" FontSize="11"/>
+                        </Border>
+                        <TextBlock Text="USERNAME" Foreground="#A1ADA6" FontSize="9" FontWeight="Bold" Margin="1,0,0,6"/>
+                        <TextBox Text="{Binding Username}" PlaceholderText="Enter username" Background="#0A0F12" Foreground="#F1F4EE" BorderBrush="#344047" CornerRadius="7" Padding="12,10" Margin="0,0,0,15"/>
+                        <TextBlock Text="PASSWORD" Foreground="#A1ADA6" FontSize="9" FontWeight="Bold" Margin="1,0,0,6"/>
+                        <TextBox Text="{Binding Password}" PasswordChar="●" PlaceholderText="Enter password" Background="#0A0F12" Foreground="#F1F4EE" BorderBrush="#344047" CornerRadius="7" Padding="12,10"/>
+
+                        <Button Command="{Binding LoginCommand}" Content="Enter StudioFlow   →" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="#D4F36A" Foreground="#11170D" FontWeight="Bold" Padding="13" CornerRadius="8" Margin="0,21,0,0" Cursor="Hand"/>
+
+                        <Grid ColumnDefinitions="*,Auto,*" Margin="0,21,0,16">
+                            <Border Grid.Column="0" Height="1" Background="#283238" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="1" Text="QUICK DEMO ACCESS" Foreground="#718079" FontSize="8" FontWeight="Bold" Margin="11,0"/>
+                            <Border Grid.Column="2" Height="1" Background="#283238" VerticalAlignment="Center"/>
+                        </Grid>
+                        <Grid ColumnDefinitions="*,*">
+                            <Button Grid.Column="0" Command="{Binding SetAdminDemoCommand}" Content="Manager" Background="#182126" Foreground="#DAE2DB" BorderBrush="#303C42" BorderThickness="1" Margin="0,0,5,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" FontSize="11" Padding="10" CornerRadius="7"/>
+                            <Button Grid.Column="1" Command="{Binding SetOperatorDemoCommand}" Content="Studio host" Background="#182126" Foreground="#DAE2DB" BorderBrush="#303C42" BorderThickness="1" Margin="5,0,0,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" FontSize="11" Padding="10" CornerRadius="7"/>
+                        </Grid>
+                        <TextBlock Text="Demo accounts are ready to use." Foreground="#728079" FontSize="10" HorizontalAlignment="Center" Margin="0,12,0,0"/>
+                    </StackPanel>
+                </Border>
+                <TextBlock Grid.Row="2" Text="SECURE STUDIO ACCESS  ·  LOCAL DATABASE" Foreground="#59655F" FontSize="8" HorizontalAlignment="Center"/>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

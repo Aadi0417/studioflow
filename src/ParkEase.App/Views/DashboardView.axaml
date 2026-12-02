@@ -1,0 +1,163 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ParkEase.App.ViewModels"
+             x:Class="ParkEase.App.Views.DashboardView"
+             x:DataType="vm:DashboardViewModel">
+    <ScrollViewer Margin="26,20">
+        <StackPanel Spacing="18">
+            <Grid ColumnDefinitions="*,Auto" Margin="2,0,2,0">
+                <StackPanel Grid.Column="0" Spacing="3">
+                    <TextBlock Text="{Binding Greeting, StringFormat='{}{0},'}" Foreground="#8E9A94" FontSize="12"/>
+                    <TextBlock Text="{Binding DisplayName}" Foreground="#F1F4EE" FontSize="24" FontWeight="Bold"/>
+                </StackPanel>
+                <Border Grid.Column="1" Background="#11181D" BorderBrush="#283238" BorderThickness="1" CornerRadius="9" Padding="12,9" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="◷" Foreground="#D4F36A" FontSize="13" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding TodayLabel}" Foreground="#CBD4CE" FontSize="11" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Border Background="#11191B" BorderBrush="#2A3832" BorderThickness="1" CornerRadius="14" Padding="22" ClipToBounds="True">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Ellipse Grid.Column="1" Width="245" Height="245" Fill="#1B2D20" Opacity="0.7" Margin="0,-85,-72,-85"/>
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="8">
+                        <TextBlock Text="NORTHSTAR CREATIVE HUB     /     LIVE OVERVIEW" Foreground="#B7D889" FontSize="9" FontWeight="Bold"/>
+                        <TextBlock Text="A studio with everything&#x0a;in rhythm." FontSize="26" LineHeight="31" FontWeight="Bold" Foreground="#F1F4EE"/>
+                        <TextBlock Text="Track room flow, support every session and keep the creative day on schedule." Foreground="#9AA7A0" FontSize="12" TextWrapping="Wrap" MaxWidth="570" Margin="0,2,0,0"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="18,0,16,0" Spacing="3">
+                        <TextBlock Text="ROOMS READY" Foreground="#9AAA93" FontSize="9" FontWeight="Bold" HorizontalAlignment="Right"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="4">
+                            <TextBlock Text="{Binding Metrics.AvailableRooms}" Foreground="#D4F36A" FontSize="42" FontWeight="Bold"/>
+                            <TextBlock Text="/" Foreground="#56645B" FontSize="29" VerticalAlignment="Center" Margin="3,0"/>
+                            <TextBlock Text="{Binding Metrics.UsableCapacity}" Foreground="#EAF0E9" FontSize="26" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <TextBlock Text="ready for a new session" Foreground="#8F9B95" FontSize="10" HorizontalAlignment="Right"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*,*,*">
+                <Border Grid.Column="0" Background="#11181D" BorderBrush="#263139" BorderThickness="1" CornerRadius="11" Padding="16" Margin="0,0,6,0">
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+                        <TextBlock Text="REVENUE TODAY" Foreground="#8B9891" FontSize="9" FontWeight="Bold"/>
+                        <Border Grid.Column="1" Width="27" Height="27" CornerRadius="8" Background="#1D2A1C"><TextBlock Text="₹" Foreground="#D4F36A" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                        <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Metrics.RevenueToday, StringFormat='₹{0:N0}'}" Foreground="#F2F5F0" FontSize="24" FontWeight="Bold" Margin="0,8,0,3"/>
+                        <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Text="Across settled studio sessions" Foreground="#7E8A84" FontSize="10"/>
+                    </Grid>
+                </Border>
+                <Border Grid.Column="1" Background="#11181D" BorderBrush="#263139" BorderThickness="1" CornerRadius="11" Padding="16" Margin="4,0">
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+                        <TextBlock Text="IN SESSION" Foreground="#8B9891" FontSize="9" FontWeight="Bold"/>
+                        <Border Grid.Column="1" Width="27" Height="27" CornerRadius="8" Background="#17242A"><TextBlock Text="●" Foreground="#A9C8F4" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                        <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Metrics.ActiveSessions, StringFormat='{}{0:00}'}" Foreground="#F2F5F0" FontSize="24" FontWeight="Bold" Margin="0,8,0,3"/>
+                        <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding Metrics.OccupiedRooms, StringFormat='{}{0} rooms currently active'}" Foreground="#7E8A84" FontSize="10"/>
+                    </Grid>
+                </Border>
+                <Border Grid.Column="2" Background="#11181D" BorderBrush="#263139" BorderThickness="1" CornerRadius="11" Padding="16" Margin="4,0">
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+                        <TextBlock Text="SESSIONS TODAY" Foreground="#8B9891" FontSize="9" FontWeight="Bold"/>
+                        <Border Grid.Column="1" Width="27" Height="27" CornerRadius="8" Background="#241F26"><TextBlock Text="↗" Foreground="#D7A8F0" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                        <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Metrics.SessionsCompletedToday, StringFormat='{}{0:00}'}" Foreground="#F2F5F0" FontSize="24" FontWeight="Bold" Margin="0,8,0,3"/>
+                        <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Text="Completed and settled" Foreground="#7E8A84" FontSize="10"/>
+                    </Grid>
+                </Border>
+                <Border Grid.Column="3" Background="#11181D" BorderBrush="#263139" BorderThickness="1" CornerRadius="11" Padding="16" Margin="6,0,0,0">
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+                        <TextBlock Text="ROOM UTILIZATION" Foreground="#8B9891" FontSize="9" FontWeight="Bold"/>
+                        <Border Grid.Column="1" Width="27" Height="27" CornerRadius="8" Background="#23271B"><TextBlock Text="◌" Foreground="#D4F36A" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                        <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Metrics.RoomUtilizationPercentage, StringFormat='{}{0}%'}" Foreground="#F2F5F0" FontSize="24" FontWeight="Bold" Margin="0,8,0,3"/>
+                        <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Text="Of operational studio rooms" Foreground="#7E8A84" FontSize="10"/>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <Grid ColumnDefinitions="1.35*,*" RowDefinitions="Auto">
+                <Border Grid.Column="0" Background="#11181D" BorderBrush="#263139" BorderThickness="1" CornerRadius="11" Padding="17" Margin="0,0,7,0">
+                    <StackPanel Spacing="14">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Spacing="2">
+                                <TextBlock Text="Revenue pulse" Foreground="#E9EEE8" FontSize="14" FontWeight="SemiBold"/>
+                                <TextBlock Text="Settled payments over the last seven days" Foreground="#7E8A84" FontSize="10"/>
+                            </StackPanel>
+                            <Border Grid.Column="1" Background="#1A251B" CornerRadius="12" Padding="9,5" VerticalAlignment="Center">
+                                <TextBlock Text="LAST 7 DAYS" Foreground="#C6E48A" FontSize="8" FontWeight="Bold"/>
+                            </Border>
+                        </Grid>
+                        <ItemsControl ItemsSource="{Binding WeeklyRevenue}" Height="155">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate><WrapPanel Orientation="Horizontal" HorizontalAlignment="Stretch"/></ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Width="68" Height="150" RowDefinitions="Auto,*,Auto" Margin="0,0,3,0">
+                                        <TextBlock Grid.Row="0" Text="{Binding AmountLabel}" Foreground="#9AA59F" FontSize="8" HorizontalAlignment="Center" Margin="0,0,0,5"/>
+                                        <Border Grid.Row="1" Width="20" Height="{Binding BarHeight}" CornerRadius="5,5,2,2" Background="#D4F36A" VerticalAlignment="Bottom" HorizontalAlignment="Center"/>
+                                        <TextBlock Grid.Row="2" Text="{Binding DayLabel}" Foreground="#78847E" FontSize="9" HorizontalAlignment="Center" Margin="0,7,0,0"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Background="#11181D" BorderBrush="#263139" BorderThickness="1" CornerRadius="11" Padding="17" Margin="7,0,0,0">
+                    <DockPanel>
+                        <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="0,0,0,10">
+                            <StackPanel Spacing="2">
+                                <TextBlock Text="Latest activity" Foreground="#E9EEE8" FontSize="14" FontWeight="SemiBold"/>
+                                <TextBlock Text="A running log of studio operations" Foreground="#7E8A84" FontSize="10"/>
+                            </StackPanel>
+                            <Border Grid.Column="1" Width="27" Height="27" CornerRadius="8" Background="#182126"><TextBlock Text="↗" Foreground="#A9C8F4" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                        </Grid>
+                        <ListBox ItemsSource="{Binding RecentActivities}" Background="Transparent" BorderThickness="0">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="#202A30" BorderThickness="0,0,0,1" Padding="1,10">
+                                        <Grid ColumnDefinitions="Auto,*,Auto">
+                                            <Border Width="7" Height="7" CornerRadius="4" Background="#D4F36A" VerticalAlignment="Top" Margin="2,5,10,0"/>
+                                            <StackPanel Grid.Column="1" Spacing="3">
+                                                <TextBlock Text="{Binding Summary}" Foreground="#D6DED7" FontSize="10" TextWrapping="Wrap" MaxHeight="34"/>
+                                                <TextBlock Text="{Binding Action}" Foreground="#79877F" FontSize="8"/>
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="2" Text="{Binding OccurredAt, StringFormat='{}{0:HH:mm}'}" Foreground="#748079" FontSize="9" Margin="8,0,0,0"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </DockPanel>
+                </Border>
+            </Grid>
+
+            <Border Background="#11181D" BorderBrush="#263139" BorderThickness="1" CornerRadius="11" Padding="17" Margin="0,0,0,6">
+                <DockPanel>
+                    <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="0,0,0,9">
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="Recent payments" Foreground="#E9EEE8" FontSize="14" FontWeight="SemiBold"/>
+                            <TextBlock Text="Receipts recorded in the workspace" Foreground="#7E8A84" FontSize="10"/>
+                        </StackPanel>
+                        <TextBlock Grid.Column="1" Text="LAST 5" Foreground="#77847D" FontSize="8" FontWeight="Bold" VerticalAlignment="Center"/>
+                    </Grid>
+                    <ListBox ItemsSource="{Binding RecentPayments}" Background="Transparent" BorderThickness="0" MaxHeight="150">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#151D21" BorderBrush="#202A30" BorderThickness="1" CornerRadius="7" Padding="10" Margin="0,3">
+                                    <Grid ColumnDefinitions="*,Auto,Auto">
+                                        <StackPanel Spacing="3">
+                                            <TextBlock Text="{Binding Session.StudioClient.ClientName, FallbackValue='Studio session'}" Foreground="#E4EAE3" FontWeight="SemiBold" FontSize="11"/>
+                                            <TextBlock Text="{Binding TransactionCode}" Foreground="#829088" FontSize="9"/>
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="1" Text="{Binding PaymentMethod}" Foreground="#A6B3AC" FontSize="10" VerticalAlignment="Center" Margin="15,0"/>
+                                        <TextBlock Grid.Column="2" Text="{Binding Amount, StringFormat='₹{0:N0}'}" Foreground="#D4F36A" FontWeight="Bold" FontSize="12" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

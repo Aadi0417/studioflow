@@ -1,0 +1,49 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ParkEase.App.ViewModels"
+             x:Class="ParkEase.App.Views.CreatorHistoryView"
+             x:DataType="vm:CreatorHistoryViewModel">
+    <Grid RowDefinitions="Auto,*" Margin="20">
+        <!-- Search Bar -->
+        <Border Grid.Row="0" Background="#11181D" CornerRadius="12" Padding="16" Margin="0,0,0,16" BorderBrush="#263139" BorderThickness="1">
+            <StackPanel Spacing="10">
+                <TextBlock Text="Creator &amp; Team Session History" FontWeight="Bold" Foreground="White" FontSize="15"/>
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBox Grid.Column="0" Text="{Binding SearchClientName}" Watermark="Search by creator or team name..." Background="#151D21" Foreground="White" CornerRadius="6" Padding="10" Margin="0,0,8,0"/>
+                    <Button Grid.Column="1" Command="{Binding SearchHistoryCommand}" Content="Search History" Background="#D4F36A" Foreground="#11170D" FontWeight="Bold" Padding="16,10" CornerRadius="6"/>
+                </Grid>
+                <TextBlock Text="{Binding Message}" Foreground="#F2B66D" FontSize="12" IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+            </StackPanel>
+        </Border>
+
+        <!-- History Results -->
+        <Border Grid.Row="1" Background="#11181D" CornerRadius="12" Padding="16" BorderBrush="#263139" BorderThickness="1">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top" ColumnDefinitions="*,*,*,*,*,*" Margin="8,0,8,8">
+                    <TextBlock Grid.Column="0" Text="SESSION ID" Foreground="#77847D" FontWeight="Bold" FontSize="11"/>
+                    <TextBlock Grid.Column="1" Text="ROOM" Foreground="#77847D" FontWeight="Bold" FontSize="11"/>
+                    <TextBlock Grid.Column="2" Text="SESSION START" Foreground="#77847D" FontWeight="Bold" FontSize="11"/>
+                    <TextBlock Grid.Column="3" Text="SESSION END" Foreground="#77847D" FontWeight="Bold" FontSize="11"/>
+                    <TextBlock Grid.Column="4" Text="STATUS" Foreground="#77847D" FontWeight="Bold" FontSize="11"/>
+                    <TextBlock Grid.Column="5" Text="CHARGE" Foreground="#77847D" FontWeight="Bold" FontSize="11"/>
+                </Grid>
+                <ListBox ItemsSource="{Binding ClientSessions}" Background="Transparent">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="#151D21" CornerRadius="6" Padding="10" Margin="0,2">
+                                <Grid ColumnDefinitions="*,*,*,*,*,*">
+                                    <TextBlock Grid.Column="0" Text="{Binding SessionId, StringFormat='SES-#{0}'}" Foreground="#A9C8F4" FontWeight="SemiBold" FontSize="12"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding Room.RoomCode, FallbackValue='-'}" Foreground="White" FontSize="12"/>
+                                    <TextBlock Grid.Column="2" Text="{Binding StartedAt, StringFormat='{}{0:yyyy-MM-dd HH:mm}'}" Foreground="#CBD4CE" FontSize="12"/>
+                                    <TextBlock Grid.Column="3" Text="{Binding EndedAt, StringFormat='{}{0:yyyy-MM-dd HH:mm}', FallbackValue='Active'}" Foreground="#CBD4CE" FontSize="12"/>
+                                    <TextBlock Grid.Column="4" Text="{Binding SessionStatus}" Foreground="White" FontWeight="Bold" FontSize="12"/>
+                                    <TextBlock Grid.Column="5" Text="{Binding CalculatedCharge, StringFormat='₹{0:F2}'}" Foreground="#D4F36A" FontWeight="Bold" FontSize="12"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>
